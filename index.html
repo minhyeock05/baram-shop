@@ -7,9 +7,49 @@
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="바람상점 홈">
+        <span class="brand-mark" aria-hidden="true">바</span>
+        <span>바람상점</span>
+      </a>
+      <nav class="navigation" aria-label="주요 메뉴">
+        <a href="#products">상품</a>
+        <a href="#story">브랜드 이야기</a>
+      </nav>
+    </header>
+
     <main>
-      <h1>바람상점</h1>
-      <section id="product-list" class="product-list" aria-label="상품 목록"></section>
+
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">바람이 머무는 작은 상점</p>
+          <h1 id="page-title">바람상점</h1>
+          <p class="hero-text">매일의 순간을 편안하게 만드는 자연스러운 생활 소품을 만나요.</p>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <span class="leaf leaf-one"></span>
+          <span class="leaf leaf-two"></span>
+          <span class="wind-line wind-one"></span>
+          <span class="wind-line wind-two"></span>
+        </div>
+      </section>
+
+      <section id="products" class="shop-section" aria-labelledby="product-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">BARAM GOODS</p>
+            <h2 id="product-title">바람상점의 소품</h2>
+          </div>
+          <p>잔잔한 일상을 더 가깝게</p>
+        </div>
+        <div id="product-list" class="product-list" aria-label="상품 목록"></div>
+      </section>
+
+      <section id="story" class="brand-story">
+        <p class="eyebrow">OUR STORY</p>
+        <h2>바람처럼 가볍고 오래 머무는 물건</h2>
+        <p>바람상점은 특별한 날보다 매일의 순간을 더 편안하게 만드는 물건을 고릅니다.</p>
+      </section>
     </main>
 
     <script type="module" src="app.js"></script>
