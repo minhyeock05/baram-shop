@@ -1,4 +1,10 @@
-import { addItem, formatPrice, removeItem, setQuantity } from "./cart.js";
+import {
+  addItem,
+  formatPrice,
+  removeItem,
+  setQuantity,
+  summarize
+} from "./cart.js";
 import { filterProducts } from "./search.js";
 
 const productSection = document.querySelector("#shop-section");
@@ -88,7 +94,11 @@ function renderCart() {
     return;
   }
 
-  summaryElement.textContent = "";
+  const summary = summarize(state.cart, originalProducts);
+  summaryElement.textContent =
+    `소계 ${formatPrice(summary.subtotal)} · ` +
+    `배송비 ${formatPrice(summary.shipping)} · ` +
+    `합계 ${formatPrice(summary.payable)}`;
 
   for (const cartItem of state.cart) {
     const product = originalProducts.find((item) => item.id === cartItem.productId);
