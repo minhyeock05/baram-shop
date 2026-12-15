@@ -181,10 +181,14 @@ main {
   font-size: 14px;
 }
 
+.products,
 .product-list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .product-card {
@@ -303,6 +307,7 @@ main {
     display: none;
   }
 
+  .products,
   .product-list {
     grid-template-columns: 1fr;
   }
