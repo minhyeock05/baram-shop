@@ -181,14 +181,20 @@ main {
   font-size: 14px;
 }
 
-.products,
-.product-list {
+/* 기본(좁은 화면): 두 열 */
+.products {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin: 0;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
   padding: 0;
   list-style: none;
+}
+
+/* 800px 이상: 세 열 */
+@media (min-width: 800px) {
+  .products {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .product-card {
@@ -231,6 +237,17 @@ main {
   color: #697758;
   font-size: 15px;
   font-weight: bold;
+}
+
+.product-card button {
+  min-height: 44px;
+  width: auto;
+  white-space: normal;
+}
+
+.product-card button:focus-visible {
+  outline: 3px solid #1a56db;
+  outline-offset: 2px;
 }
 
 .brand-story {
@@ -307,7 +324,6 @@ main {
     display: none;
   }
 
-  .products,
   .product-list {
     grid-template-columns: 1fr;
   }
