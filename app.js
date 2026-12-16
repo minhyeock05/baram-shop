@@ -11,6 +11,7 @@ import { loadCart, saveCart } from "./storage.js";
 const productSection = document.querySelector("#shop-section");
 let messageElement = document.querySelector("#message");
 let productList = document.querySelector("#products");
+let countElement = document.querySelector("#count");
 const cartList = document.querySelector("#cart");
 const summaryElement = document.querySelector("#summary");
 
@@ -32,6 +33,12 @@ if (!productList) {
   (productSection || document.body).appendChild(productList);
 }
 
+if (!countElement) {
+  countElement = document.createElement("p");
+  countElement.id = "count";
+  productList.before(countElement);
+}
+
 const productImages = {
   P01: { src: "images/mug_photo.png", description: "부드러운 바람의 느낌을 담은 크림색 머그컵입니다." },
   P02: { src: "images/pouch_photo.png", description: "작지만 넉넉하게 사용할 수 있는 데일리 파우치입니다." },
@@ -44,6 +51,7 @@ const resetButton = document.querySelector("#reset");
 
 function renderProducts(products) {
   productList.replaceChildren();
+  countElement.textContent = `상품 ${products.length}개`;
 
   for (const product of products) {
     const cardItem = document.createElement("li");
