@@ -2,7 +2,6 @@ import {
   addItem,
   formatPrice,
   removeItem,
-  setQuantity,
   summarize
 } from "./cart.js";
 import { filterProducts } from "./search.js";
@@ -136,11 +135,10 @@ function renderCart() {
     quantityInput.value = String(cartItem.quantity);
     quantityInput.setAttribute("aria-label", `${String(product.name)} 수량`);
     quantityInput.addEventListener("change", () => {
-      update(() => setQuantity(
-        state.cart,
-        cartItem.productId,
-        Number(quantityInput.value)
-      ));
+      update(() => {
+        cartItem.quantity = parseInt(quantityInput.value, 10);
+        return state.cart;
+      });
     });
 
     quantityLabel.appendChild(quantityInput);
